@@ -133,6 +133,7 @@ o.add_grades(100)
 save_students([n, o], "students.txt")
 
 loaded = read_students("students.txt")
+
 for s in loaded:
     s.display_info()
     print()
