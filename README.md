@@ -89,7 +89,7 @@ The only job for this section is saving, retrieving and finding information of t
 
 * `save_students`- Function exports a list of student objects into organized and structured data in a .txt file. The data is saved as the following format:
 
-  ```text
+```text
 kind,name,student_id,extra,grades
 ```
   
