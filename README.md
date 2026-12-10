@@ -1,6 +1,6 @@
 # Student Grade Management System
 
-##### 
+![image](image.png) 
 
 ##### System description
 
@@ -211,7 +211,7 @@ Clone the project:
 
 
 
-> git clone https://github.com/ma2600108/assessment
+''' git clone https://github.com/ma2600108/assessment '''
 
 
 
@@ -219,7 +219,7 @@ Enter the repository:
 
 
 
-> cd assessment
+''' cd assessment '''
 
 
 
@@ -227,7 +227,7 @@ send file to the raspberryPi by using its IP address:
 
 
 
-> scp student.py pi@###.###.###.###:/home/pi/Desktop/
+''' scp student.py pi@###.###.###.###:/home/pi/Desktop/ '''
 
 
 
@@ -235,6 +235,6 @@ find and Run the program:
 
 
 
-> find ~ -name "student.py"
-> python3 -m student.py
+''' find ~ -name "student.py"
+python3 -m student.py '''
 
