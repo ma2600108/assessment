@@ -58,6 +58,23 @@ class testClass(unittest.TestCase):
         #CASE 5
     def test_file_not_exist(self):
         self.assertEqual(read_students("missing_file.txt"),[])
+
+    def test_find_student(self):
+        d=UngraduateStudent("Mustafa",2500140,"LBC")
+        d.add_grades(70)
+        d.add_grades(75)
+        d.add_grades(80)
+    
+        e=GraduateStudent("Amir",2500800,"BBB")
+        students=[d,e]
+        e.add_grades(75)
+        e.add_grades(80)
+        e.add_grades(85)
         
+        save_students([d,e],"students.txt")
+        loaded=read_students("students.txt")
+        self.assertEqual(find_student(loaded,"2500140"),loaded[0])
+        self.assertEqual(find_student(loaded,"1"),None)
+    
 if __name__=="__main__":
     unittest.main()

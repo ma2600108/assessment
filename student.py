@@ -10,6 +10,7 @@ class Student:
     def add_grades(self, grade):
        if 100>=grade>=0:  
          self.__grade.append(grade)
+         return "Grade added"
        else:
          return "Grade invalid"
     
@@ -50,11 +51,6 @@ class Student:
              if student_list[j].calculate_average()>student_list[j+1].calculate_average():
                 student_list[j],student_list[j+1]=student_list[j+1],student_list[j]
       return student_list
-
-      #file=open("students.txt","w")
-      # for s in student_list:
-      #   file.write(f"{s.name} | {s.student_id} | {s.get_grades()} | {s.calculate_average()} | {s.calculate_grade()}\n") 
-      # file.close()
 
 class UngraduateStudent(Student):
     def __init__(self, name, student_id, major):
@@ -112,30 +108,83 @@ def read_students(filename):
         print("Error: the file", filename, "does not exist")
     return students
 
-#m=Student("Mustafa",16060410)
-#m.add_grades(95)
-#m.add_grades(87)
-#m.add_grades(85)
-#m.display_info()
+#Essential functions for RaspberryPi program uploading 
+def find_student(students, student_id):
+    target_id = student_id.strip()
+    for s in students:
+        if s.student_id == target_id:
+            return s
+    return None
 
-n=UngraduateStudent("Ahmed",28424891,"Mechatronics")
-n.add_grades(90)
-n.add_grades(99)
-n.add_grades(92)
-#n.display_info()
+def rasp_add_student(students):
+    name = input("Student full name: ").strip()
+    if not name:
+        print("Name is required.")
+    student_id = None
+    while student_id==None:
+        student_id = input("Student ID: ").strip()
+        if find_student(students, student_id):
+            print(f"A student with ID '{student_id}' already exists.")
+        elif not student_id:
+            print("Student ID is required.")
+        else: 
+            print("Student type: (1) Undergraduate or (2) Graduate")
+            kind = input("Select type (1 or 2): ").strip()
+            if kind == "1":
+                major = input("Major: ").strip()
+                student = UngraduateStudent(name, student_id, major)
+            elif kind == "2":
+                program = input("Program title: ").strip()
+                student = GraduateStudent(name, student_id, program)
+            students.append(student)
+            print(f"Added {student.name} (ID: {student.student_id}).")   
 
-o=GraduateStudent("Mustafa Hazem",2600108,"EEE")
-o.add_grades(100)
-o.add_grades(100)
-o.add_grades(100)
-#o.display_info()
+def rasp_enter_grades(students):
+    student_id = input("Enter Student ID to add grades: ").strip()
+    student = find_student(students, student_id)
+    if not student:
+        print(f"No student found with ID '{student_id}'. Add a student or retrieve records first.")
+    print(f"Entering grades for {student.name} (type 'done' to finish):")
+    while True:
+        raw = input("Grade (0-100 or 'done'): ").strip()
+        if raw.lower() == "done":
+            break
+        elif raw.isdigit():
+            print(student.add_grades(int(raw)))
 
-save_students([n, o], "students.txt")
+def rasp_menu():
+    students = []
+    while True:
+        print("\n=== Teacher Gradebook ===")
+        print("1. Retrieve records & View all students (sorted by average)")
+        print("2. Add a student")
+        print("3. Enter grades")
+        print("4. Save records")
+        print("5. Exit")
 
-loaded = read_students("students.txt")
+        choice = input("Choose an option (1-5): ").strip()
+        if choice == "2":
+            rasp_add_student(students)
+        elif choice == "3":
+            rasp_enter_grades(students)
+        elif choice == "4":
+            custom_name = input(f"Class Name [example: Students]: ").strip()
+            save_students(students, custom_name)
+        elif choice == "1":
+            custom_name = input(f"Class name: ").strip()
+            loaded = read_students(custom_name)
+            if loaded:
+                students = loaded
+            if not students:
+                print("No student records to display.")
+            else:
+                for s in Student.grades_sort(students):
+                    s.display_info()
+        elif choice == "5":
+            print("Exiting gradebook.")
+            break
+        else:
+            print("Invalid option. Enter a number from 1 to 5.")
 
-for s in loaded:
-    s.display_info()
-    print()
-
-read_students("missing_file.txt") 
+if __name__ == "__main__":
+    rasp_menu()
